@@ -1,0 +1,11 @@
+{
+  "name": "buff-oneroute-root",
+  "private": true,
+  "workspaces": [
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "npm run dev -w apps/web & npm run start:dev -w apps/api",
+    "build": "npm run build --workspaces"
+  }
+}

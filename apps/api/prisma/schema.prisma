@@ -1,0 +1,29 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// Represents a point of interest (Blue Light, Ramp, Building)
+model Location {
+  id          String  @id @default(uuid())
+  name        String
+  type        String // e.g. 'BLUE_LIGHT', ÁCCESSIBLE_ENTRANCE'
+  latitude    Float
+  longitude   Float
+  description String?
+  createdAt   DateTime @default(now())
+}
+
+// Logs for Responsible AI transparency
+
+model RouteLog {
+  id    String
+  userQuery     String    @id @default(uuid())
+  aiResponse    String    
+  safetyScore   Int       // 1-5 scale
+  wasEscalated  Boolean   @default(false)
+  createdAt     DateTime  @default(now())
+}
